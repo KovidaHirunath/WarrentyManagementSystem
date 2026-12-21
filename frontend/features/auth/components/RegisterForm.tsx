@@ -159,12 +159,12 @@ export default function RegisterForm({ role, onBack }: RegisterFormProps) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-2 h-10 w-full rounded-md bg-[#2f6bff] px-3 text-left text-sm font-semibold text-white transition hover:bg-[#2459e0] disabled:cursor-not-allowed disabled:opacity-70"
+          className="mt-2 h-10 w-full rounded-md bg-[#2f6bff] px-3 text-sm font-semibold text-white transition hover:bg-[#2459e0] disabled:cursor-not-allowed disabled:opacity-70"
         >
           {isSubmitting ? "Creating account..." : "Create account"}
         </button>
 
-        <p className="pt-1 text-xs font-semibold text-[#2f6bff]">
+        <p className="pt-2 text-center text-xs font-semibold text-[#2f6bff]">
           <Link href="/login" className="hover:underline">Already have an account? Sign in</Link>
         </p>
       </form>

@@ -4,13 +4,21 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV = [
-  { href: "/dashboard", label: "Dashboard", icon: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" },
   { href: "/products", label: "My Products", icon: "M4 4h16v16H4zM9 9h6v6H9z" },
   { href: "/products/register", label: "Register Product", icon: "M12 5v14M5 12h14" },
   { href: "/repairs", label: "Repairs & Service", icon: "M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4" },
   { href: "/warranty-history", label: "Warranty History", icon: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4l3 2" },
   { href: "/feedback", label: "Feedback", icon: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" },
 ];
+
+// Links to the auth pages in app/login and app/register.
+// TODO: once auth is ready, show only "Sign out" for signed-in users.
+const ACCOUNT_NAV = [
+  { href: "/login", label: "Sign in", icon: "M15 3h4v18h-4M10 17l5-5-5-5M15 12H3" },
+  { href: "/register", label: "Create account", icon: "M16 21v-2a4 4 0 0 0-8 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6" },
+];
+
+const linkClass = "flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm hover:bg-white/5 hover:text-white";
 
 export function Sidebar() {
   const pathname = usePathname();
@@ -52,8 +60,19 @@ export function Sidebar() {
         })}
       </nav>
 
+      <nav aria-label="Account" className="mt-auto flex flex-col gap-1 border-t border-white/10 pt-4">
+        {ACCOUNT_NAV.map((item) => (
+          <Link key={item.href} href={item.href} className={linkClass}>
+            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+              <path d={item.icon} />
+            </svg>
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+
       {/* TODO: show the signed-in user once auth is ready. */}
-      <div className="mt-auto flex items-center gap-3 border-t border-white/10 px-1 pt-4">
+      <div className="mt-4 flex items-center gap-3 border-t border-white/10 px-1 pt-4">
         <span className="flex size-8 items-center justify-center rounded-full bg-blue-600 text-xs font-semibold text-white">CU</span>
         <div>
           <p className="text-sm font-semibold text-white">Customer User</p>

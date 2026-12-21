@@ -53,12 +53,12 @@ export default function RoleSelector({ selected, onSelect, onContinue }: RoleSel
         type="button"
         onClick={onContinue}
         disabled={!selected}
-        className="mt-6 h-10 w-full rounded-md bg-[#2f6bff] px-3 text-left text-sm font-semibold text-white transition hover:bg-[#2459e0] disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-6 h-10 w-full rounded-md bg-[#2f6bff] px-3 text-sm font-semibold text-white transition hover:bg-[#2459e0] disabled:cursor-not-allowed disabled:opacity-50"
       >
         Continue
       </button>
 
-      <p className="pt-4 text-xs font-semibold text-[#2f6bff]">
+      <p className="pt-4 text-center text-xs font-semibold text-[#2f6bff]">
         <Link href="/login" className="hover:underline">Already have an account? Sign in</Link>
       </p>
     </div>
