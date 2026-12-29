@@ -7,8 +7,31 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Role {
+  MANUFACTURER
+  SELLER
+  CUSTOMER
+  SERVICE_CENTER
+  ADMIN
+}
+
 model User {
-  id    Int     @id @default(autoincrement())
-  email String  @unique
-  name  String?
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  email        String   @unique
+  passwordHash String
+  role         Role
+  createdAt    DateTime @default(now())
+
+  customer Customer?
+}
+
+model Customer {
+  id            Int     @id @default(autoincrement())
+  userId        Int     @unique
+  fullName      String
+  phone         String?
+  walletAddress String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
